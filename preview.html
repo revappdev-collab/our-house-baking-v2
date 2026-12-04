@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our House Baking · Preview</title>
+  <title>ACL Inspects – Lawncare Preview</title>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <style>
     :root {
       --bg: #0b0b0c;
@@ -12,7 +14,7 @@
       --frameStrokeOuter: #c1c2c4;
       --frameStrokeInner: #dcdcdf;
       --frameStrokeGlow: #b2b2b9;
-      --screenBg: #f9f3e9;
+      --screenBg: #ffffff;
       --homeBar: #000000;
     }
 
@@ -24,7 +26,7 @@
         --frameStrokeOuter: #c1c2c4;
         --frameStrokeInner: #d0d0d6;
         --frameStrokeGlow: #b2b2b9;
-        --screenBg: #f9f3e9;
+        --screenBg: #ffffff;
       }
     }
 
@@ -37,9 +39,7 @@
       }
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html,
     body {
@@ -50,23 +50,18 @@
     }
 
     html::-webkit-scrollbar,
-    body::-webkit-scrollbar {
-      display: none;
-    }
+    body::-webkit-scrollbar { display: none; }
 
     body {
       margin: 0;
       background: var(--bg);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
     .gridBg {
       min-height: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
       padding: 22px 16px;
       background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
@@ -81,20 +76,6 @@
       }
     }
 
-    .hint {
-      margin: 0;
-      font-size: 12px;
-      opacity: 0.55;
-      color: #fff;
-      text-align: center;
-    }
-
-    @media (prefers-color-scheme: light) {
-      .hint {
-        color: #222;
-      }
-    }
-
     .phoneWrap {
       width: 340px;
       height: 700px;
@@ -104,11 +85,8 @@
       position: relative;
     }
 
-    /*
-      Screen window matches SVG foreignObject:
-      x=18,y=18,w=390,h=844 inside 427x881 viewBox.
-    */
-    .appScreen {
+    .safariScreen {
+      display: none;
       position: absolute;
       left: 4.216%;
       top: 2.043%;
@@ -121,12 +99,24 @@
       background: var(--screenBg);
     }
 
+    html.ios .safariScreen { display: block; }
+    html.ios .foScreen { display: none; }
+
     .phoneSvg {
       width: 100%;
       height: 100%;
       display: block;
       filter: drop-shadow(0 18px 50px var(--shadow));
-      pointer-events: none;
+    }
+
+    .foScreen {
+      width: 100%;
+      height: 100%;
+      padding-top: 62px;
+      padding-bottom: 34px;
+      overflow: hidden;
+      border-radius: 55.75px;
+      background: var(--screenBg);
     }
 
     .overlaySvg {
@@ -143,35 +133,9 @@
       height: 100%;
       border: 0;
       display: block;
-      background: var(--screenBg);
+      background: #fff;
       scrollbar-width: none;
       -ms-overflow-style: none;
-    }
-
-    .errorBox {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      padding: 24px 18px;
-      background: var(--screenBg);
-      color: #2b1d12;
-      text-align: center;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .errorBox.show {
-      display: flex;
-    }
-
-    .errorBox a {
-      color: #8a6a3d;
-      font-weight: 600;
     }
   </style>
 </head>
@@ -201,6 +165,14 @@
           <rect x="-1.8" y="222" width="3.2" height="62" rx="1.6" fill="#1a1a1c" stroke="#2a2a2e" stroke-width="0.5"></rect>
           <rect x="-1.8" y="296" width="3.2" height="62" rx="1.6" fill="#1a1a1c" stroke="#2a2a2e" stroke-width="0.5"></rect>
           <rect x="425.3" y="230" width="3.2" height="90" rx="1.6" fill="#1a1a1c" stroke="#2a2a2e" stroke-width="0.5"></rect>
+
+          <foreignObject x="18" y="18" width="390" height="844" clip-path="url(#clip1)">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="foScreen">
+              <iframe id="previewFrame" title="App Preview"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                referrerpolicy="no-referrer"></iframe>
+            </div>
+          </foreignObject>
         </g>
 
         <defs>
@@ -216,144 +188,108 @@
             <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
             <feGaussianBlur stdDeviation="0.333333" result="effect1_foregroundBlur"></feGaussianBlur>
           </filter>
+
           <clipPath id="clip0">
             <rect width="426.667" height="880.667" rx="70" fill="white"></rect>
           </clipPath>
+          <clipPath id="clip1">
+            <rect x="18" y="18" width="390" height="844" rx="55" fill="white"></rect>
+          </clipPath>
         </defs>
       </svg>
-
-      <!-- HTML screen (reliable across browsers; foreignObject iframes often fail) -->
-      <div class="appScreen" id="appScreen">
-        <iframe
-          id="previewFrame"
-          title="App Preview"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
-        ></iframe>
-        <div class="errorBox" id="errorBox">
-          <strong>Preview couldn’t load</strong>
-          <span id="errorText">Start the app with <code>npm run dev</code>, then open <code>/preview.html</code>.</span>
-          <a id="openDirect" href="/">Open app directly</a>
-        </div>
-      </div>
 
       <svg class="overlaySvg" viewBox="0 0 427 881" fill="none" xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid meet">
         <text id="statusTime" x="72" y="55" fill="black" font-size="17" font-weight="600"
           font-family="system-ui, -apple-system, 'SF Pro Text', Segoe UI, Roboto, sans-serif"
           letter-spacing="-0.2">9:41</text>
-
         <g opacity="0.88">
           <rect x="297" y="49" width="3.4" height="5" rx="0.6" fill="black"></rect>
           <rect x="302" y="47" width="3.4" height="7" rx="0.6" fill="black"></rect>
           <rect x="307" y="44.5" width="3.4" height="9.5" rx="0.6" fill="black"></rect>
           <rect x="312" y="42" width="3.4" height="12" rx="0.6" fill="black"></rect>
         </g>
-
         <g opacity="0.88">
-          <path
-            d="M341.382 45.8776C339.208 43.6888 336.196 42.3335 332.867 42.3335C329.528 42.3335 326.508 43.6969 324.333 45.8974L326.219 47.7831C327.911 46.0652 330.265 45.0002 332.867 45.0002C335.459 45.0002 337.805 46.057 339.496 47.7633L341.382 45.8776Z"
-            fill="black"></path>
-          <path
-            d="M338.318 48.9418C336.928 47.5371 334.999 46.6668 332.867 46.6668C330.725 46.6668 328.788 47.5453 327.397 48.9616L329.283 50.8474C330.191 49.9136 331.462 49.3335 332.867 49.3335C334.263 49.3335 335.525 49.9053 336.432 50.8275L338.318 48.9418Z"
-            fill="black"></path>
-          <path
-            d="M335.253 52.006C334.648 51.3855 333.803 51.0002 332.867 51.0002C331.922 51.0002 331.068 51.3938 330.462 52.0261L332.847 54.412L335.253 52.006Z"
-            fill="black"></path>
+          <path d="M341.382 45.8776C339.208 43.6888 336.196 42.3335 332.867 42.3335C329.528 42.3335 326.508 43.6969 324.333 45.8974L326.219 47.7831C327.911 46.0652 330.265 45.0002 332.867 45.0002C335.459 45.0002 337.805 46.057 339.496 47.7633L341.382 45.8776Z" fill="black"></path>
+          <path d="M338.318 48.9418C336.928 47.5371 334.999 46.6668 332.867 46.6668C330.725 46.6668 328.788 47.5453 327.397 48.9616L329.283 50.8474C330.191 49.9136 331.462 49.3335 332.867 49.3335C334.263 49.3335 335.525 49.9053 336.432 50.8275L338.318 48.9418Z" fill="black"></path>
+          <path d="M335.253 52.006C334.648 51.3855 333.803 51.0002 332.867 51.0002C331.922 51.0002 331.068 51.3938 330.462 52.0261L332.847 54.412L335.253 52.006Z" fill="black"></path>
         </g>
-
         <g opacity="0.88">
-          <rect x="351.166" y="43.167" width="22.3333" height="10.6667" rx="2.16667" stroke="black" stroke-width="1"
-            opacity="0.35"></rect>
+          <rect x="351.166" y="43.167" width="22.3333" height="10.6667" rx="2.16667" stroke="black" stroke-width="1" opacity="0.35"></rect>
           <rect x="352.5" y="44.5" width="19.5" height="8" rx="1.2" fill="black"></rect>
-          <path
-            d="M374.666 47C375.402 47 375.999 47.597 375.999 48.3333V48.6667C375.999 49.403 375.402 50 374.666 50V47Z"
-            fill="black" opacity="0.4"></path>
+          <path d="M374.666 47C375.402 47 375.999 47.597 375.999 48.3333V48.6667C375.999 49.403 375.402 50 374.666 50V47Z" fill="black" opacity="0.4"></path>
         </g>
-
         <rect width="139" height="5" rx="2.5" transform="matrix(-1 0 0 1 284 849)" style="fill: var(--homeBar)"></rect>
         <rect x="151.666" y="31.667" width="123.333" height="36" rx="18" fill="black"></rect>
         <rect x="241.999" y="41.3338" width="16.6667" height="16.6667" rx="8.33333" fill="#121212" opacity="0.75"></rect>
       </svg>
+
+      <div class="safariScreen">
+        <iframe id="previewFrameSafari" title="App Preview"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+      </div>
     </div>
-    <p class="hint">Phone preview · override with <code>?url=https://…</code></p>
   </div>
 
   <script>
-    function defaultAppUrl() {
-      // Opened as a local file — point at the Vite dev server.
-      if (location.protocol === "file:") {
-        return "http://localhost:5173/";
+    async function probeAppUrl() {
+      const params = new URLSearchParams(location.search);
+      const overrideUrl = params.get("url");
+      if (overrideUrl) {
+        try {
+          const u = new URL(overrideUrl);
+          if (u.protocol === "http:" || u.protocol === "https:") return u.toString();
+        } catch (_) {}
       }
-      // Served from /preview.html (or /…/preview.html) → load app at that folder root.
-      var path = location.pathname || "/";
-      if (/preview\.html$/i.test(path)) {
-        var base = path.replace(/preview\.html$/i, "");
-        return location.origin + (base || "/");
+
+      // Same-origin root when served by Vite/Vercel (public/preview.html).
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        return location.origin + "/";
       }
-      // Fallback: same origin root.
-      return location.origin + "/";
+
+      // file:// fallback — try common Vite ports.
+      const ports = [8080, 8081, 8082, 8083, 5173, 4173];
+      for (const port of ports) {
+        const url = "http://localhost:" + port + "/";
+        try {
+          const res = await fetch(url, { method: "GET", mode: "no-cors", cache: "no-store" });
+          void res;
+          return url;
+        } catch (_) {}
+      }
+      return "http://localhost:8080/";
     }
 
-    function safeParseUrl(maybeUrl) {
-      if (!maybeUrl) return null;
-      try {
-        var url = new URL(maybeUrl, location.href);
-        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-        // Never nest the preview page inside itself.
-        if (/preview\.html$/i.test(url.pathname)) {
-          url.pathname = url.pathname.replace(/preview\.html$/i, "") || "/";
-        }
-        return url.toString();
-      } catch {
-        return null;
+    (async function init() {
+      var isIOS = /iP(hone|od|ad)/.test(navigator.userAgent);
+      if (isIOS) document.documentElement.classList.add("ios");
+
+      const finalUrl = await probeAppUrl();
+      if (isIOS) {
+        document.getElementById("previewFrameSafari").src = finalUrl;
+      } else {
+        document.getElementById("previewFrame").src = finalUrl;
       }
-    }
 
-    (function init() {
-      var params = new URLSearchParams(location.search);
-      var finalUrl = safeParseUrl(params.get("url")) || defaultAppUrl();
-
-      var frame = document.getElementById("previewFrame");
-      var errorBox = document.getElementById("errorBox");
-      var errorText = document.getElementById("errorText");
-      var openDirect = document.getElementById("openDirect");
-      var screen = document.getElementById("appScreen");
-
-      openDirect.href = finalUrl;
-      frame.src = finalUrl;
-
-      function updateScreenMetrics() {
-        if (!screen) return;
-        var r = screen.getBoundingClientRect();
+      var safariEl = document.querySelector(".safariScreen");
+      function updateSafariMetrics() {
+        if (!safariEl) return;
+        var r = safariEl.getBoundingClientRect();
         var padTop = r.height * (62 / 844);
         var padBot = r.height * (34 / 844);
         var radius = r.width * (55 / 390);
-        screen.style.setProperty("--ss-pad-top", Math.round(padTop) + "px");
-        screen.style.setProperty("--ss-pad-bottom", Math.round(padBot) + "px");
-        screen.style.setProperty("--ss-radius", Math.round(radius) + "px");
+        safariEl.style.setProperty("--ss-pad-top", Math.round(padTop) + "px");
+        safariEl.style.setProperty("--ss-pad-bottom", Math.round(padBot) + "px");
+        safariEl.style.setProperty("--ss-radius", Math.round(radius) + "px");
       }
-      updateScreenMetrics();
-      window.addEventListener("resize", function () {
-        requestAnimationFrame(updateScreenMetrics);
-      }, { passive: true });
+      if (isIOS) {
+        updateSafariMetrics();
+        window.addEventListener("resize", function () {
+          requestAnimationFrame(updateSafariMetrics);
+        }, { passive: true });
+      }
 
-      // Surface a helpful message if the iframe never loads (dev server down, etc.).
-      var loaded = false;
-      frame.addEventListener("load", function () {
-        loaded = true;
-        errorBox.classList.remove("show");
-      });
-      window.setTimeout(function () {
-        if (loaded) return;
-        if (location.protocol === "file:") {
-          errorText.textContent = "Start npm run dev, then reopen /preview.html from the server (not as a file).";
-        } else {
-          errorText.textContent = "The app at " + finalUrl + " didn’t respond. Is the server running?";
-        }
-        errorBox.classList.add("show");
-      }, 8000);
-
-      var timeEl = document.getElementById("statusTime");
+      const timeEl = document.getElementById("statusTime");
       function tick() {
         if (!timeEl) return;
         timeEl.textContent = new Intl.DateTimeFormat(undefined, {
