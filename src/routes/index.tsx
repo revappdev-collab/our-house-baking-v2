@@ -43,7 +43,7 @@ function SplashScreen() {
       </div>
 
       <div className="relative z-10 animate-splash-logo flex flex-col items-center">
-        <AppLogo variant="white" size={132} className="drop-shadow-[0_8px_32px_rgba(0,0,0,0.45)]" />
+        <AppLogo variant="white" size={188} className="drop-shadow-[0_8px_32px_rgba(0,0,0,0.45)]" />
         <p
           className={`mt-7 max-w-[17rem] text-center font-display text-[18px] leading-snug text-white transition-opacity duration-700 ${
             showTagline ? "opacity-100" : "opacity-0"
