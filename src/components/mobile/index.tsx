@@ -503,7 +503,7 @@ export function Switch({
         aria-hidden
         className={cn(
           "relative block h-[31px] w-[51px] rounded-full transition-colors duration-200 ease-out",
-          checked ? "bg-brand" : "bg-[#E9E9EA] dark:bg-white/25",
+          checked ? "bg-brand" : "bg-[#E9E9EA]",
         )}
       >
         <span

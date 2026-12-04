@@ -111,7 +111,7 @@ function AccountScreen() {
         <GroupedList header="Preferences" className="mb-6">
           <ListItem
             title="Settings"
-            subtitle="Notifications, appearance, dietary"
+            subtitle="Notifications, dietary preferences"
             left={<Settings size={20} />}
             onClick={() => navigate({ to: "/account/settings" })}
           />

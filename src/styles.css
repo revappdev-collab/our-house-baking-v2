@@ -92,41 +92,45 @@
   --sidebar-ring: #cc9e62;
 }
 
+/* Keep light palette even if a `.dark` class is present (OS dark mode). */
 .dark {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --background: #1c1410;
-  --foreground: #faf4ea;
-  --card: #2a1f18;
-  --card-foreground: #faf4ea;
-  --popover: #2a1f18;
-  --popover-foreground: #faf4ea;
+  --brand: #cc9e62;
+  --brand-tint: #faf4ea;
+  --brand-tint2: #f3e6d0;
+  --brand-pressed: #8a6531;
+  --ink: #2b1d12;
+
+  --background: #faf4ea;
+  --foreground: #2b1d12;
+  --card: #ffffff;
+  --card-foreground: #2b1d12;
+  --popover: #ffffff;
+  --popover-foreground: #2b1d12;
   --primary: #cc9e62;
-  --primary-foreground: #1c1410;
-  --secondary: #2a1f18;
-  --secondary-foreground: #faf4ea;
-  --muted: #2a1f18;
-  --muted-foreground: #b5a392;
-  --accent: #3a2c22;
-  --accent-foreground: #faf4ea;
+  --primary-foreground: #ffffff;
+  --secondary: #f3e6d0;
+  --secondary-foreground: #2b1d12;
+  --muted: #fffdf9;
+  --muted-foreground: #7a6a5a;
+  --accent: #f3e6d0;
+  --accent-foreground: #2b1d12;
   --destructive: #e24b4a;
   --destructive-foreground: #ffffff;
   --success: #3b9e63;
   --warning: #d4a017;
   --danger: #e24b4a;
-  --surface: #2a1f18;
-  --border: #3a2c22;
-  --ink: #faf4ea;
-  --brand-tint: #2a1f18;
-  --brand-tint2: #3a2c22;
+  --surface: #ffffff;
+  --border: #e8dcc8;
 
-  --sidebar: #1c1410;
-  --sidebar-foreground: #faf4ea;
+  --sidebar: #fffdf9;
+  --sidebar-foreground: #2b1d12;
   --sidebar-primary: #cc9e62;
-  --sidebar-primary-foreground: #1c1410;
-  --sidebar-accent: #2a1f18;
-  --sidebar-accent-foreground: #faf4ea;
-  --sidebar-border: #3a2c22;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3e6d0;
+  --sidebar-accent-foreground: #2b1d12;
+  --sidebar-border: #e8dcc8;
   --sidebar-ring: #cc9e62;
 }
 

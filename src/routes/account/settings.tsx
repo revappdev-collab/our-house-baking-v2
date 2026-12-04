@@ -7,7 +7,7 @@ import {
   ScreenContainer,
 } from "@/components/mobile";
 import { useAppStore } from "@/lib/store";
-import type { Appearance, DietaryTag } from "@/services/types";
+import type { DietaryTag } from "@/services/types";
 
 export const Route = createFileRoute("/account/settings")({
   component: SettingsScreen,
@@ -27,8 +27,6 @@ const dietaryOptions: DietaryTag[] = [
 function SettingsScreen() {
   const navigate = useNavigate();
   const {
-    appearance,
-    setAppearance,
     dietaryPrefs,
     setDietaryPrefs,
     allergens,
@@ -38,26 +36,12 @@ function SettingsScreen() {
     pushToast,
   } = useAppStore();
 
-  const appearances: Appearance[] = ["system", "light", "dark"];
   const commonAllergens = ["Gluten", "Dairy", "Eggs", "Peanuts", "Tree nuts", "Soy", "Sesame"];
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background animate-page-slide-in">
       <AppHeader title="Settings" back fallbackTo="/account" />
       <ScreenContainer className="space-y-6 pb-10">
-        <div className="px-4">
-          <p className="mb-2 text-[13px] font-medium uppercase tracking-wide text-muted-foreground">
-            Appearance
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {appearances.map((a) => (
-              <Chip key={a} active={appearance === a} onClick={() => setAppearance(a)}>
-                {a}
-              </Chip>
-            ))}
-          </div>
-        </div>
-
         <div className="px-4">
           <p className="mb-2 text-[13px] font-medium uppercase tracking-wide text-muted-foreground">
             Dietary preferences

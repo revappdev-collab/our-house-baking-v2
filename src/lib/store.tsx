@@ -175,9 +175,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [allergens, setAllergensState] = useState<string[]>(
     () => readStorage<string[]>("allergens") ?? [],
   );
-  const [appearance, setAppearanceState] = useState<Appearance>(
-    () => readStorage<Appearance>("appearance") ?? "system",
-  );
+  // App always uses the light color theme (ignore OS / stored dark preference).
+  const [appearance, setAppearanceState] = useState<Appearance>("light");
   const [offline, setOffline] = useState(false);
   const [threads, setThreads] = useState<MessageThread[]>(seedThreads);
   const [coupons] = useState<Coupon[]>(seedCoupons);
@@ -197,16 +196,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => {
-      const dark =
-        appearance === "dark" || (appearance === "system" && mq.matches);
-      root.classList.toggle("dark", dark);
-      root.style.colorScheme = dark ? "dark" : "light";
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    root.classList.remove("dark");
+    root.style.colorScheme = "light";
+    writeStorage("appearance", "light");
   }, [appearance]);
 
   useEffect(() => {
@@ -393,9 +385,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSubscriptions((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch } : s)));
   };
 
-  const setAppearance = (a: Appearance) => {
-    setAppearanceState(a);
-    writeStorage("appearance", a);
+  const setAppearance = (_a: Appearance) => {
+    // Light-only theme — dark / system are intentionally disabled.
+    setAppearanceState("light");
+    writeStorage("appearance", "light");
   };
 
   const setAllergens = (a: string[]) => {
